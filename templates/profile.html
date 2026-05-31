@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+    <h1>Profile</h1>
+
+    <p>
+        Username:
+        {{ request.user.username }}
+    </p>
+
+    <p>
+        Email:
+        {{ request.user.email }}
+    </p>
+
+    <p>
+        Phone Number:
+        {{ request.user.phone_number }}
+    </p>
+
+    {% if is_manager %}
+
+        <a href="{% url 'home' %}">
+            Manager Panel (Home)
+        </a>
+
+    {% endif %}
+
+</body>
+</html>

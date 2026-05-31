@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <h1>Home Page</h1>
+
+    {% if user.is_authenticated %}
+
+        <p>
+            Xush kelibsiz,
+            {{ user.username }}
+        </p>
+
+    {% if user.role == 'admin' %}
+
+        <h2>Siz adminsiz</h2>
+
+    {% elif user.role == 'teacher' %}
+
+        <h2>Siz o‘qituvchisiz</h2>
+
+    {% elif user.role == 'student' %}
+
+        <h2>Siz o‘quvchisiz</h2>
+
+    {% endif %}
+
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'profile' %}">
+            Profile
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">
+            Kirish
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'register' %}">
+            Ro'yxatdan o'tish
+        </a>
+
+    {% endif %}
+
+
+
+
+
+    <h2>Sizning guruhingiz:</h2>
+
+    <ul>
+
+    {% for group in user.groups.all %}
+
+        <li>{{ group.name }}</li>
+
+    {% endfor %}
+
+    </ul>
+
+
+
+</body>
+</html>
